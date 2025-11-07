@@ -1,0 +1,424 @@
+/*
+====================================
+1. Reset Básico & Variáveis (Tokens de Design Configurações)
+====================================
+*/
+
+:root {
+    /* Cores Comuns */
+    --cor-primaria: #007bff; /* Azul para ações importantes */
+    --cor-fundo: #f4f6f9;
+    --cor-fundo-card: #ffffff;
+    --cor-texto-principal: #333333;
+    --cor-texto-secundario: #6c757d;
+    --cor-borda: #dee2e6;
+    --raio-borda: 6px;
+
+    /* Cores Específicas de Admin */
+    --cor-fundo-menu-lateral: #343a40; /* Fundo escuro para o menu lateral */
+    --cor-texto-menu-lateral: #f8f9fa; /* Texto claro no menu */
+    --cor-logout: #dc3545; /* Vermelho para a ação de logout */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/*
+====================================
+2. Navbar e Rodapé (Reutilização)
+====================================
+*/
+
+.navbar {
+    background-color: var(--cor-fundo-card);
+    border-bottom: 1px solid var(--cor-borda);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+.brand-mark {
+    margin-right: 0.5rem;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.menu {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--cor-texto-principal);
+    padding: 0.5rem 0;
+    font-weight: 500;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.menu-link:hover {
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-primaria);
+}
+
+/* Marca o link "Configurações" como ativo */
+.menu-link[href="#"] { 
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-primaria);
+}
+
+.footer {
+    padding: 1rem;
+    text-align: center;
+    border-top: 1px solid var(--cor-borda);
+    background-color: var(--cor-fundo-card);
+    width: 100%;
+    margin-top: auto;
+}
+
+.muted {
+    font-size: 0.85rem;
+    color: var(--cor-texto-secundario);
+}
+
+/*
+====================================
+3. Layout Principal (Menu Lateral + Conteúdo)
+====================================
+*/
+
+.content-wrapper {
+    padding: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    flex-grow: 1;
+}
+
+.configuracoes-gerenciamento h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--cor-texto-principal);
+    border-bottom: 2px solid var(--cor-primaria);
+    padding-bottom: 0.5rem;
+}
+
+.painel-config {
+    display: flex;
+    gap: 1.5rem;
+    /* Garante que o painel ocupe a altura restante */
+    min-height: calc(100vh - 200px); 
+}
+
+/*
+====================================
+4. Menu Lateral (Aside)
+====================================
+*/
+
+.menu-configuracoes {
+    flex: 0 0 250px; /* Largura fixa */
+    background-color: var(--cor-fundo-menu-lateral);
+    color: var(--cor-texto-menu-lateral);
+    padding: 1.5rem;
+    border-radius: var(--raio-borda);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-configuracoes h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 0.5rem;
+    font-weight: 400;
+}
+
+.lista-secoes {
+    flex-grow: 1; /* Ocupa o espaço principal */
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.link-secao {
+    display: block;
+    padding: 0.8rem 1rem;
+    text-decoration: none;
+    color: var(--cor-texto-menu-lateral);
+    border-radius: var(--raio-borda);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.link-secao:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.link-secao.ativo {
+    background-color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+/* Ações de Usuário (Logout) */
+.acoes-usuario {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: auto; /* Empurra para o final */
+}
+
+.usuario-logado {
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 0.5rem;
+}
+
+.btn-logout {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--cor-logout);
+    color: white;
+    border: none;
+    border-radius: var(--raio-borda);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: #a71d2a;
+}
+
+/*
+====================================
+5. Área de Detalhes (Conteúdo Principal)
+====================================
+*/
+
+.detalhes-configuracoes {
+    flex-grow: 1;
+    background-color: var(--cor-fundo-card);
+    padding: 2rem;
+    border-radius: var(--raio-borda);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.secao-configuracao {
+    display: none; /* Esconde todas as seções por padrão (será controlado por JS) */
+}
+
+.secao-configuracao.ativo {
+    display: block; /* Mostra a seção ativa */
+}
+
+.secao-configuracao h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--cor-borda);
+    padding-bottom: 0.5rem;
+}
+
+/* Formulário de Configuração */
+.formulario-config label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
+}
+
+.formulario-config input {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    font-size: 1rem;
+}
+
+.btn-salvar-config {
+    margin-top: 2rem;
+    padding: 1rem 2rem;
+    background-color: var(--cor-primaria);
+    color: white;
+    border: none;
+    border-radius: var(--raio-borda);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-salvar-config:hover {
+    background-color: var(--cor-hover);
+}
+
+/* Tabela de Usuários */
+.gestao-usuarios {
+    margin-top: 1rem;
+}
+
+.btn-novo-usuario {
+    background-color: #28a745;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--raio-borda);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    cursor: pointer;
+}
+
+.tabela-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.tabela-usuarios th, .tabela-usuarios td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela-usuarios th {
+    background-color: var(--cor-fundo);
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
+}
+
+.btn-editar-usuario {
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--raio-borda);
+    cursor: pointer;
+}
+
+/*
+====================================
+6. Responsividade
+====================================
+*/
+
+@media (max-width: 992px) {
+    /* Navbar Ajuste */
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .brand {
+        margin-bottom: 1rem;
+    }
+    .menu {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+    .menu-link[href="#"] { 
+        border-bottom: none;
+        background-color: var(--cor-primaria);
+        color: var(--cor-fundo-card);
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--raio-borda);
+    }
+
+    /* Layout Principal (Empilhamento) */
+    .painel-config {
+        flex-direction: column;
+        min-height: auto;
+    }
+    
+    /* Menu Lateral (Ocupa a largura total e muda de cor de fundo) */
+    .menu-configuracoes {
+        flex: auto;
+        padding: 1rem;
+        background-color: var(--cor-fundo-card);
+        color: var(--cor-texto-principal);
+        order: -1; /* Coloca o menu no topo */
+    }
+    
+    .menu-configuracoes h2 {
+        border-bottom: 1px solid var(--cor-borda);
+        color: var(--cor-texto-principal);
+    }
+    
+    /* Transforma o menu em abas horizontais (roláveis) */
+    .lista-secoes {
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 0.5rem;
+    }
+    
+    .link-secao {
+        color: var(--cor-texto-principal);
+        background-color: var(--cor-fundo);
+        margin-right: 0.5rem;
+        flex-shrink: 0;
+    }
+    
+    .link-secao.ativo {
+        background-color: var(--cor-primaria);
+        color: white;
+    }
+
+    /* Ações de Usuário em Mobile */
+    .acoes-usuario {
+        margin-top: 1rem;
+        border-top: 1px solid var(--cor-borda);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .usuario-logado {
+        color: var(--cor-texto-secundario);
+        margin: 0.5rem 0;
+        flex-grow: 1;
+    }
+    
+    .btn-logout {
+        width: auto;
+        padding: 0.5rem 1rem;
+    }
+
+    /* Detalhes de Configurações */
+    .formulario-config input {
+        max-width: 100%;
+    }
+    
+    .tabela-usuarios {
+        min-width: 600px;
+    }
+    .detalhes-configuracoes {
+        overflow-x: auto;
+    }
+}

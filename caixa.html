@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caixa Rápido - Sistema de Restaurante</title>
+     <link rel="stylesheet" href="pedido.css">
+     <link rel="stylesheet" href="caixa.css">
+    </head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">▢</span>
+            <span class="brand-name">Restaurante</span>
+        </div>
+        <nav class="menu" aria-label="Navegação principal">
+              <a class="menu-link" href="pedidos.html">Pedidos</a>
+      <a class="menu-link" href="cardapio.html">Cardápio</a>
+      <a class="menu-link" href="finanças.html">Finanças</a>
+      <a class="menu-link" href="caixa.html">Caixa Rápido</a>
+      <a class="menu-link" href="estoque.html">Controle de Estoque</a>
+      <a class="menu-link" href="config.html">Configurações</a>
+        </nav>
+    </header>
+
+    <main class="content-wrapper">
+        <section class="caixa-container">
+            <h1>Caixa Rápido (PDV)</h1>
+
+            <div class="painel-venda">
+                <h2>Lançamento de Vendas</h2>
+
+                <div class="busca-itens-caixa">
+                    <input type="search" id="busca-rapida" placeholder="Busque item, código ou utilize atalhos (F1-F12)">
+                    <button class="btn-atalho">...</button>
+                </div>
+                
+                <div class="atalhos-produtos">
+                    <button class="btn-produto" data-item-id="1">F1: X-Burguer</button>
+                    <button class="btn-produto" data-item-id="2">F2: Cerveja</button>
+                    <button class="btn-produto" data-item-id="3">F3: Água</button>
+                    <button class="btn-produto" data-item-id="4">F4: Pastel</button>
+                    <button class="btn-produto" data-item-id="5">F5: Açaí</button>
+                </div>
+                
+                <div class="teclado-numerico">
+                    <button class="btn-tecla" data-value="7">7</button>
+                    <button class="btn-tecla" data-value="8">8</button>
+                    <button class="btn-tecla" data-value="9">9</button>
+                    <button class="btn-tecla btn-funcao" data-action="qtd">Qtd</button>
+                    
+                    <button class="btn-tecla" data-value="4">4</button>
+                    <button class="btn-tecla" data-value="5">5</button>
+                    <button class="btn-tecla" data-value="6">6</button>
+                    <button class="btn-tecla btn-funcao" data-action="desc">% Desc</button>
+                    
+                    <button class="btn-tecla" data-value="1">1</button>
+                    <button class="btn-tecla" data-value="2">2</button>
+                    <button class="btn-tecla" data-value="3">3</button>
+                    <button class="btn-tecla btn-funcao" data-action="cancel">Cancelar</button>
+                    
+                    <button class="btn-tecla btn-zero" data-value="0">0</button>
+                    <button class="btn-tecla" data-value=".">,</button>
+                    <button class="btn-tecla btn-add" data-action="add">Adicionar</button>
+                </div>
+            </div>
+            
+            <div class="painel-resumo">
+                <h2>Resumo da Venda</h2>
+                
+                <div class="info-venda-cabecalho">
+                    <p>Comanda/Cliente: <span id="cliente-nome">Balcão (Padrão)</span></p>
+                </div>
+
+                <div class="carrinho-itens">
+                    <table class="tabela-carrinho">
+                        <thead>
+                            <tr>
+                                <th>Qtd</th>
+                                <th>Item</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-carrinho">
+                            <tr>
+                                <td>1</td>
+                                <td>X-Burguer (sem picles)</td>
+                                <td>R$ 25,00</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Coca-Cola Lata</td>
+                                <td>R$ 12,00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="totais-pagamento">
+                    <div class="total-linha">
+                        <p>Subtotal:</p>
+                        <p id="subtotal-caixa">R$ 37,00</p>
+                    </div>
+                    <div class="total-linha desconto">
+                        <p>Desconto (-):</p>
+                        <p id="desconto-caixa">R$ 0,00</p>
+                    </div>
+                    
+                    <div class="total-linha total-final">
+                        <p>Total a Pagar:</p>
+                        <p id="total-caixa">R$ 37,00</p>
+                    </div>
+                    
+                    <button class="btn-finalizar-pagamento">
+                        FINALIZAR VENDA (F8)
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="muted">Layout estático em HTML.</p>
+    </footer>
+    <script src="js/data-manager.js"></script>
+    <script src="js/caixa-rapido.js"></script>
+</body>
+</html>

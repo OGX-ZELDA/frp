@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finanças - Sistema de Restaurante</title>
+   
+    <link rel="stylesheet" href="finanças.css">
+    <link rel="stylesheet" href="pedido.css">
+    </head>
+<body>
+     <header class="navbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">▢</span>
+      <span class="brand-name">Restaurante</span>
+    </div>
+
+    <nav class="menu" aria-label="Navegação principal">
+      <a class="menu-link" href="pedidos.html">Pedidos</a>
+      <a class="menu-link" href="cardapio.html">Cardápio</a>
+      <a class="menu-link" href="finanças.html">Finanças</a>
+      <a class="menu-link" href="caixa.html">Caixa Rápido</a>
+      <a class="menu-link" href="estoque.html">Controle de Estoque</a>
+      <a class="menu-link" href="config.html">Configurações</a>
+    </nav>
+  </header>
+
+    <main class="content-wrapper">
+        <section class="financas-dashboard">
+            <h1>Gestão Financeira</h1>
+            
+            <div class="resumo-financeiro">
+                <h2>Resumo Rápido</h2>
+                <div class="cards-resumo">
+                    <div class="card-metrica receita">
+                        <p class="titulo-metrica">Receita Total do Mês</p>
+                        <p class="valor-metrica">R$ 15.450,00</p>
+                        <p class="detalhe-metrica">+5% em relação ao mês anterior</p>
+                    </div>
+                    
+                    <div class="card-metrica despesa">
+                        <p class="titulo-metrica">Despesas a Pagar (30 dias)</p>
+                        <p class="valor-metrica">R$ 4.100,00</p>
+                        <p class="detalhe-metrica">4 contas pendentes</p>
+                    </div>
+
+                    <div class="card-metrica resultado">
+                        <p class="titulo-metrica">Resultado Projetado</p>
+                        <p class="valor-metrica">R$ 11.350,00</p>
+                        <p class="detalhe-metrica">Previsão de Fluxo de Caixa</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gestao-contas">
+                <h2>Contas a Pagar e Receber</h2>
+                
+                <div class="botoes-acao-contas">
+                    <button class="btn-novo-lancamento" data-tipo="receber"> Nova Receita (+)</button>
+                    <button class="btn-novo-lancamento" data-tipo="pagar"> Nova Despesa (-)</button>
+                    <select id="filtro-periodo">
+                        <option value="mes">Este Mês</option>
+                        <option value="7dias">Próximos 7 Dias</option>
+                        <option value="todos">Todos</option>
+                    </select>
+                </div>
+
+                <div class="lista-lancamentos">
+                    <table class="tabela-lancamentos">
+                        <thead>
+                            <tr>
+                                <th>Data Venc.</th>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Valor</th>
+                                <th>Tipo</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-id="P105" class="a-pagar">
+                                <td>29/10/2025</td>
+                                <td>Aluguel Imóvel</td>
+                                <td>Custos Fixos</td>
+                                <td class="valor-negativo">R$ 2.500,00</td>
+                                <td>Pagar</td>
+                                <td><span class="status pendente">Pendente</span></td>
+                                <td>
+                                    <button class="btn-liquidar">Liquidar</button>
+                                    <button class="btn-editar">Editar</button>
+                                </td>
+                            </tr>
+                            <tr data-id="R201" class="a-receber">
+                                <td>25/10/2025</td>
+                                <td>Venda Cartão (Mês Passado)</td>
+                                <td>Vendas</td>
+                                <td class="valor-positivo">R$ 1.200,00</td>
+                                <td>Receber</td>
+                                <td><span class="status liquidado">Recebido</span></td>
+                                <td>
+                                    <button class="btn-detalhes">Detalhes</button>
+                                </td>
+                            </tr>
+                             <tr data-id="P106" class="a-pagar liquidado-row">
+                                <td>20/10/2025</td>
+                                <td>Compra de Insumos (Fornecedor X)</td>
+                                <td>Estoque</td>
+                                <td class="valor-negativo">R$ 850,00</td>
+                                <td>Pagar</td>
+                                <td><span class="status liquidado">Pago</span></td>
+                                <td>
+                                    <button class="btn-detalhes">Detalhes</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="area-relatorios">
+                <h2>Relatórios Gerenciais</h2>
+                <div class="lista-relatorios">
+                    <a href="#" class="link-relatorio">Fluxo de Caixa Detalhado</a>
+                    <a href="#" class="link-relatorio">Demonstrativo de Resultados (DRE)</a>
+                    <a href="#" class="link-relatorio">Análise de CMV vs Vendas</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="muted">Layout estático em HTML.</p>
+    </footer>
+    
+<script src="./js/data-manager.js"></script>
+<script src="./js/caixa-rapido.js"></script> <!-- (se já usa o PDV) -->
+<script src="js/financas.js"></script>
+
+</body>
+</html>

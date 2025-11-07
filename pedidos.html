@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pedido Rápido - Sistema de Restaurante</title>
+    <link rel="stylesheet" href="pedido.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">▢</span>
+            <span class="brand-name">Restaurante</span>
+        </div>
+
+        <nav class="menu" aria-label="Navegação principal">
+            <a class="menu-link active" href="pedidos.html">Pedidos</a>
+            <a class="menu-link" href="cardapio.html">Cardápio</a>
+            <a class="menu-link" href="finanças.html">Finanças</a>
+            <a class="menu-link" href="caixa.html">Caixa Rápido</a>
+            <a class="menu-link" href="estoque.html">Controle de Estoque</a>
+            <a class="menu-link" href="config.html">Configurações</a>
+        </nav>
+    </header>
+
+    <main class="content-wrapper">
+        <section class="pedido-container">
+            <h1>Registro Rápido de Pedido ⚡</h1>
+
+            <div class="area-selecao">
+                <h2>1. Mesa / Comanda</h2>
+
+                <div class="selecao-grupo">
+                    <label for="tipo-pedido">Tipo:</label>
+                    <select id="tipo-pedido" name="tipo-pedido">
+                        <option value="mesa">Mesa</option>
+                        <option value="comanda">Comanda</option>
+                        <option value="balcao">Balcão/Viagem</option>
+                    </select>
+
+                    <label for="numero-identificador">Nº:</label>
+                    <input type="text" id="numero-identificador" name="numero-identificador" placeholder="Ex: Mesa 5 ou Com. 101" required>
+                </div>
+                
+                <div class="selecao-grupo">
+                    <label for="garcom">Garçom:</label>
+                    <input list="garcons" id="garcom" name="garcom" placeholder="Garçom (Opcional)">
+                    <datalist id="garcons">
+                        <option value="Ana"></option>
+                        <option value="Carlos"></option>
+                        <option value="João"></option>
+                        <option value="Lara"></option>
+                    </datalist>
+
+                    <label for="obs-atendimento">Obs. Gerais:</label>
+                    <input type="text" id="obs-atendimento" placeholder="Ex: Pressa, Aniversário...">
+                </div>
+            </div>
+
+            <div class="area-itens">
+                <h2>2. Adicionar Itens</h2>
+
+                <div class="procura-e-filtro">
+                    <input type="search" id="procurar-item" placeholder="Buscar por item...">
+                    <select id="filtro-categoria">
+                        <option value="">Todas Categorias</option>
+                        <option value="pratos">Pratos</option>
+                        <option value="bebidas">Bebidas</option>
+                        <option option="sobremesas">Sobremesas</option>
+                    </select>
+                </div>
+
+                <div class="lista-cardapio" aria-label="Lista de itens do cardápio">
+                    <div class="cardapio-item">
+                        <p class="nome-item">Hamburguer Clássico</p>
+                        <p class="preco-item">R$ 28,00</p>
+                        <button class="btn-adicionar" data-item-id="1">+</button>
+                    </div>
+                    <div class="cardapio-item">
+                        <p class="nome-item">Suco de Laranja (Copo)</p>
+                        <p class="preco-item">R$ 9,50</p>
+                        <button class="btn-adicionar" data-item-id="2">+</button>
+                    </div>
+                    <div class="cardapio-item">
+                        <p class="nome-item">Batata Frita (Média)</p>
+                        <p class="preco-item">R$ 15,00</p>
+                        <button class="btn-adicionar" data-item-id="3">+</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="area-resumo">
+                <h2>3. Resumo & Envio</h2>
+
+                <table class="tabela-pedido-itens">
+                    <thead>
+                        <tr>
+                            <th>Qtde</th>
+                            <th>Item</th>
+                            <th>Subtotal</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-pedido-selecionado">
+                        <tr><td>1</td><td>Hamburguer</td><td>R$ 28,00</td><td><button class="btn-remover">x</button></td></tr>
+                    </tbody>
+                </table>
+
+                <div class="totais" aria-live="polite">
+                    <p>Subtotal: <span id="subtotal-valor">R$ 28,00</span></p>
+
+                    <div class="selecao-grupo">
+                        <label><input type="checkbox" id="taxa-servico"> Taxa (10%)</label>
+                        <span id="taxa-servico-valor" style="justify-self:end;">R$ 2,80</span>
+                    </div>
+
+                    <p class="total-final">Total: <span id="total-valor">R$ 30,80</span></p>
+                </div>
+
+                <div class="acoes-finais">
+                    <button class="btn-enviar-cozinha">Enviar ao caixa</button>
+                    <button class="btn-fechar-conta">Pagar / Fechar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   <footer class="footer">
+        <p class="muted">Layout estático em HTML.</p>
+    </footer>
+    <!-- coloque SEMPRE antes do </body> -->
+<script src="./js/data-manager.js" defer></script>
+<script src="./js/pedidos-rapido.js" defer></script>
+
+</body>
+</html>

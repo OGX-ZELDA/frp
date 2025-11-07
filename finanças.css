@@ -1,0 +1,438 @@
+/*
+====================================
+1. Reset Básico & Variáveis (Tokens de Design Financeiro)
+====================================
+*/
+
+:root {
+    /* Cores Comuns */
+    --cor-primaria: #007bff;
+    --cor-fundo: #f4f6f9;
+    --cor-fundo-card: #ffffff;
+    --cor-texto-principal: #333333;
+    --cor-texto-secundario: #6c757d;
+    --cor-borda: #dee2e6;
+    --raio-borda: 6px;
+
+    /* Cores Específicas de Finanças (UX) */
+    --cor-receita: #28a745; /* Verde para valores positivos */
+    --cor-despesa: #dc3545; /* Vermelho para valores negativos */
+    --cor-pendente: #ffc107; /* Amarelo para status pendente */
+    --cor-liquidado: #007bff; /* Azul para status liquidado/pago */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/*
+====================================
+2. Navbar e Rodapé (Reutilização)
+====================================
+*/
+
+.navbar {
+    background-color: var(--cor-fundo-card);
+    border-bottom: 1px solid var(--cor-borda);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+.brand-mark {
+    margin-right: 0.5rem;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.menu {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--cor-texto-principal);
+    padding: 0.5rem 0;
+    font-weight: 500;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.menu-link:hover {
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-primaria);
+}
+
+/* Marca o link "Finanças" como ativo */
+.menu-link[href="#"] { 
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-primaria);
+}
+
+.footer {
+    padding: 1rem;
+    text-align: center;
+    border-top: 1px solid var(--cor-borda);
+    background-color: var(--cor-fundo-card);
+    width: 100%;
+    margin-top: auto;
+}
+
+.muted {
+    font-size: 0.85rem;
+    color: var(--cor-texto-secundario);
+}
+
+/*
+====================================
+3. Layout da Página de Finanças
+====================================
+*/
+
+.content-wrapper {
+    padding: 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    width: 100%;
+    flex-grow: 1;
+}
+
+.financas-dashboard h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--cor-texto-principal);
+    border-bottom: 2px solid var(--cor-primaria);
+    padding-bottom: 0.5rem;
+}
+
+/*
+====================================
+4. Resumo Financeiro (Cards de Métrica)
+====================================
+*/
+
+.resumo-financeiro {
+    margin-bottom: 2rem;
+}
+
+.resumo-financeiro h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.cards-resumo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.card-metrica {
+    background-color: var(--cor-fundo-card);
+    padding: 1.5rem;
+    border-radius: var(--raio-borda);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid; /* Linha de destaque para o tipo de métrica */
+}
+
+.card-metrica.receita {
+    border-left-color: var(--cor-receita);
+}
+
+.card-metrica.despesa {
+    border-left-color: var(--cor-despesa);
+}
+
+.card-metrica.resultado {
+    border-left-color: var(--cor-primaria);
+}
+
+.titulo-metrica {
+    font-size: 1rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 0.5rem;
+}
+
+.valor-metrica {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: var(--cor-texto-principal);
+}
+
+.card-metrica.receita .valor-metrica {
+    color: var(--cor-receita);
+}
+.card-metrica.despesa .valor-metrica {
+    color: var(--cor-despesa);
+}
+
+.detalhe-metrica {
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+}
+
+
+/*
+====================================
+5. Gestão de Contas (Tabela)
+====================================
+*/
+
+.gestao-contas {
+    margin-bottom: 2rem;
+}
+
+.gestao-contas h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.botoes-acao-contas {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-novo-lancamento {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--raio-borda);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: white;
+}
+
+.btn-novo-lancamento[data-tipo="receber"] {
+    background-color: var(--cor-receita);
+}
+.btn-novo-lancamento[data-tipo="receber"]:hover {
+    background-color: #1e7e34;
+}
+
+.btn-novo-lancamento[data-tipo="pagar"] {
+    background-color: var(--cor-despesa);
+}
+.btn-novo-lancamento[data-tipo="pagar"]:hover {
+    background-color: #a71d2a;
+}
+
+#filtro-periodo {
+    padding: 0.75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    font-size: 1rem;
+}
+
+.lista-lancamentos {
+    background-color: var(--cor-fundo-card);
+    padding: 1.5rem;
+    border-radius: var(--raio-borda);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+.tabela-lancamentos {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.tabela-lancamentos th, .tabela-lancamentos td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela-lancamentos th {
+    background-color: var(--cor-fundo);
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
+    white-space: nowrap;
+}
+
+/* Cores de Valor */
+.valor-positivo {
+    color: var(--cor-receita);
+    font-weight: 600;
+}
+
+.valor-negativo {
+    color: var(--cor-despesa);
+    font-weight: 600;
+}
+
+/* Destaque de Status */
+.status {
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--raio-borda);
+    font-weight: 600;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.status.pendente {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: var(--cor-pendente);
+}
+
+.status.liquidado {
+    background-color: rgba(0, 123, 255, 0.1);
+    color: var(--cor-liquidado);
+}
+
+/* Estilo para linhas liquidadas (fundo cinza sutil) */
+.liquidado-row {
+    background-color: #f8f9fa;
+    opacity: 0.7;
+}
+
+/* Botões de Ação na Tabela */
+.tabela-lancamentos td button {
+    padding: 0.4rem 0.8rem;
+    margin-right: 0.5rem;
+    border: none;
+    border-radius: var(--raio-borda);
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: white;
+}
+
+.btn-liquidar {
+    background-color: var(--cor-receita);
+}
+.btn-liquidar:hover {
+    background-color: #1e7e34;
+}
+
+.btn-editar {
+    background-color: var(--cor-primaria);
+}
+
+.btn-detalhes {
+    background-color: var(--cor-texto-secundario);
+}
+
+
+/*
+====================================
+6. Área de Relatórios
+====================================
+*/
+
+.area-relatorios h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.lista-relatorios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.link-relatorio {
+    text-decoration: none;
+    color: var(--cor-primaria);
+    background-color: var(--cor-fundo-card);
+    padding: 1rem;
+    border-radius: var(--raio-borda);
+    border: 1px solid var(--cor-primaria);
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.link-relatorio:hover {
+    background-color: var(--cor-primaria);
+    color: white;
+}
+
+/*
+====================================
+7. Responsividade
+====================================
+*/
+
+@media (max-width: 900px) {
+    /* Navbar (Ajuste) */
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .brand {
+        margin-bottom: 1rem;
+    }
+    .menu {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+    .menu-link[href="#"] { 
+        border-bottom: none;
+        background-color: var(--cor-primaria);
+        color: var(--cor-fundo-card);
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--raio-borda);
+    }
+    
+    /* Layout Cards */
+    .cards-resumo {
+        grid-template-columns: 1fr;
+    }
+
+    /* Ações de Gestão */
+    .botoes-acao-contas {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .btn-novo-lancamento, #filtro-periodo {
+        width: 100%;
+    }
+
+    /* Tabela Responsiva */
+    /* Garante rolagem horizontal com min-width */
+    .tabela-lancamentos {
+        min-width: 700px;
+    }
+    
+    .tabela-lancamentos td:last-child {
+        white-space: normal;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+    
+    .tabela-lancamentos td button {
+        margin: 0;
+        flex-grow: 1;
+        text-align: center;
+    }
+}

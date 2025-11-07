@@ -1,0 +1,400 @@
+/*
+====================================
+1. Reset Básico & Variáveis (Tokens de Design)
+====================================
+*/
+
+:root {
+    /* Cores */
+    --cor-primaria: #007bff; /* Azul vibrante para ações de edição */
+    --cor-secundaria: #28a745; /* Verde para sucesso/botões principais */
+    --cor-fundo: #f4f6f9; /* Fundo suave */
+    --cor-fundo-card: #ffffff; /* Fundo dos elementos em destaque */
+    --cor-texto-principal: #333333;
+    --cor-texto-secundario: #6c757d;
+    --cor-borda: #dee2e6;
+    --cor-hover: #0056b3;
+    --cor-erro: #dc3545; /* Vermelho para inativar */
+    --cor-alerta: #ffc107; /* Amarelo (se necessário) */
+
+    /* Tipografia */
+    --fonte-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Espaçamento e Bordas */
+    --espacamento-padrao: 1rem;
+    --raio-borda: 6px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/*
+====================================
+2. Navegação (Header/Navbar) e Rodapé
+====================================
+*/
+
+.navbar {
+    background-color: var(--cor-fundo-card);
+    border-bottom: 1px solid var(--cor-borda);
+    padding: var(--espacamento-padrao) 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+.brand-mark {
+    margin-right: 0.5rem;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.menu {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--cor-texto-principal);
+    padding: 0.5rem 0;
+    font-weight: 500;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.menu-link:hover {
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-primaria);
+}
+
+/* Marca o link "Cardápio" como ativo */
+.menu-link[href="#"] { 
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-primaria);
+}
+
+.footer {
+    padding: var(--espacamento-padrao);
+    text-align: center;
+    border-top: 1px solid var(--cor-borda);
+    background-color: var(--cor-fundo-card);
+    width: 100%;
+    margin-top: auto;
+}
+
+.muted {
+    font-size: 0.85rem;
+    color: var(--cor-texto-secundario);
+}
+
+/*
+====================================
+3. Layout da Página de Cardápio
+====================================
+*/
+
+.content-wrapper {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    flex-grow: 1;
+}
+
+.cardapio-gerenciamento h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--cor-texto-principal);
+    border-bottom: 2px solid var(--cor-primaria);
+    padding-bottom: 0.5rem;
+}
+
+/* Área de Ações (Busca, Filtro e Novo Item) */
+.acoes-cardapio {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: var(--cor-fundo-card);
+    border-radius: var(--raio-borda);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    align-items: center;
+}
+
+.btn-novo-item {
+    background-color: var(--cor-secundaria);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--raio-borda);
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0; /* Impede o botão de encolher */
+    transition: background-color 0.2s;
+}
+
+.btn-novo-item:hover {
+    background-color: #1e7e34;
+}
+
+#procurar-cardapio, #filtro-status {
+    padding: 0.75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    font-size: 1rem;
+}
+
+#procurar-cardapio {
+    flex-grow: 1; /* Permite que a busca ocupe o espaço restante */
+}
+
+/*
+====================================
+4. Tabela de Itens (Foco em Escaneabilidade)
+====================================
+*/
+
+.lista-itens {
+    background-color: var(--cor-fundo-card);
+    padding: 1.5rem;
+    border-radius: var(--raio-borda);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto; /* Garante que a tabela seja responsiva */
+}
+
+.tabela-cardapio {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    min-width: 700px; /* Garante que a tabela não fique ilegível em telas menores */
+}
+
+.tabela-cardapio th, .tabela-cardapio td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela-cardapio th {
+    background-color: var(--cor-fundo);
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
+    white-space: nowrap;
+}
+
+/* Zebra striping para melhor leitura (UX) */
+.tabela-cardapio tbody tr:nth-child(even) {
+    background-color: var(--cor-fundo);
+}
+
+.tabela-cardapio tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+/* Destaques de Status */
+.status {
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--raio-borda);
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.status.ativo {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: var(--cor-secundaria);
+}
+
+.status.inativo {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: var(--cor-erro);
+}
+
+/* Estilos dos Botões de Ação na Tabela */
+.tabela-cardapio td button {
+    padding: 0.4rem 0.8rem;
+    margin-right: 0.5rem;
+    border: 1px solid;
+    border-radius: var(--raio-borda);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.btn-editar {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: white;
+}
+.btn-editar:hover {
+    background-color: var(--cor-hover);
+    border-color: var(--cor-hover);
+}
+
+.btn-inativar {
+    background-color: transparent;
+    color: var(--cor-erro);
+    border-color: var(--cor-erro);
+}
+
+.btn-ativar {
+    background-color: transparent;
+    color: var(--cor-secundaria);
+    border-color: var(--cor-secundaria);
+}
+
+/*
+====================================
+5. Modal de Cadastro/Edição
+====================================
+*/
+
+.modal-simulacao {
+    display: none; /* Inicie com 'none'. Mude para 'flex' para mostrar. */
+    position: fixed;
+    z-index: 1050; /* Garante que fique acima de todos os elementos */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(3px);
+    justify-content: center; 
+    align-items: center; 
+}
+
+.modal-conteudo {
+    background-color: var(--cor-fundo-card);
+    margin: 10% auto;
+    padding: 2rem;
+    border-radius: var(--raio-borda);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.modal-conteudo h3 {
+    border-bottom: 2px solid var(--cor-primaria);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.modal-conteudo form label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.modal-conteudo form input, .modal-conteudo form select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    font-size: 1rem;
+}
+
+.modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn-salvar, .btn-cancelar {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--raio-borda);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-salvar {
+    background-color: var(--cor-secundaria);
+    color: white;
+}
+
+.btn-cancelar {
+    background-color: var(--cor-texto-secundario);
+    color: white;
+}
+
+
+/*
+====================================
+6. Responsividade
+====================================
+*/
+
+@media (max-width: 900px) {
+    /* Navbar Ajuste */
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+    .brand {
+        margin-bottom: 1rem;
+    }
+    .menu {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+    .menu-link[href="#"] { 
+        border-bottom: none;
+        background-color: var(--cor-primaria);
+        color: var(--cor-fundo-card);
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--raio-borda);
+    }
+    /* Ações de Gestão em Mobile */
+    .acoes-cardapio {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .acoes-cardapio button, .acoes-cardapio input, .acoes-cardapio select {
+        width: 100%;
+    }
+    /* Responsividade da Tabela */
+    /* O overflow-x: auto no .lista-itens garante a rolagem horizontal */
+    .tabela-cardapio td:last-child {
+        white-space: normal;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+    .tabela-cardapio td button {
+        margin: 0;
+        flex-grow: 1;
+        text-align: center;
+    }
+}

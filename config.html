@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Configurações - Sistema de Restaurante</title>
+      <link rel="stylesheet" href="pedido.css">
+      <link rel="stylesheet" href="config.css">
+    </head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">▢</span>
+            <span class="brand-name">Restaurante</span>
+        </div>
+        <nav class="menu" aria-label="Navegação principal">
+                   <a class="menu-link" href="pedidos.html">Pedidos</a>
+      <a class="menu-link" href="cardapio.html">Cardápio</a>
+      <a class="menu-link" href="finanças.html">Finanças</a>
+      <a class="menu-link" href="caixa.html">Caixa Rápido</a>
+      <a class="menu-link" href="estoque.html">Controle de Estoque</a>
+      <a class="menu-link" href="config.html">Configurações</a>
+        </nav>
+    </header>
+
+    <main class="content-wrapper">
+        <section class="configuracoes-gerenciamento">
+            <h1>Configurações e Administração</h1>
+
+            <div class="painel-config">
+                
+                <aside class="menu-configuracoes">
+                    <h2>Seções</h2>
+                    <nav class="lista-secoes">
+                        <a href="#dados" class="link-secao ativo">Dados do Restaurante</a>
+                        <a href="#usuarios" class="link-secao">Usuários e Acessos</a>
+                        <a href="#pdv" class="link-secao">Config. de Pedido/PDV</a>
+                        <a href="#impressao" class="link-secao">Impressão e Terminais</a>
+                        <a href="#financeiro" class="link-secao">Config. Financeiras</a>
+                    </nav>
+                    
+                    <div class="acoes-usuario">
+                        <p class="usuario-logado">Usuário: Admin (João)</p>
+                        <button class="btn-logout">Sair do Sistema (Logout)</button>
+                    </div>
+                </aside>
+                
+                <article class="detalhes-configuracoes">
+                    
+                    <div id="dados" class="secao-configuracao ativo">
+                        <h2>Dados do Restaurante</h2>
+                        <form class="formulario-config">
+                            <label for="nome-restaurante">Nome do Estabelecimento:</label>
+                            <input type="text" id="nome-restaurante" value="Restaurante Gourmet X" required>
+                            
+                            <label for="cnpj">CNPJ:</label>
+                            <input type="text" id="cnpj" value="00.000.000/0001-00">
+
+                            <label for="endereco">Endereço Principal:</label>
+                            <input type="text" id="endereco" value="Rua das Flores, 123">
+
+                            <label for="taxa-servico">Taxa de Serviço Padrão (%):</label>
+                            <input type="number" id="taxa-servico" value="10" min="0" max="100">
+
+                            <button type="submit" class="btn-salvar-config">Salvar Dados</button>
+                        </form>
+                    </div>
+
+                    <div id="usuarios" class="secao-configuracao">
+                        <h2>Gestão de Usuários e Permissões</h2>
+                        <div class="gestao-usuarios">
+                            <button class="btn-novo-usuario">Novo Usuário (+)</button>
+                            <table class="tabela-usuarios">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Cargo</th>
+                                        <th>Acesso</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>João Silva</td>
+                                        <td>Administrador</td>
+                                        <td>Total</td>
+                                        <td>Ativo</td>
+                                        <td><button class="btn-editar-usuario">Editar</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Maria Souza</td>
+                                        <td>Garçom</td>
+                                        <td>Pedidos, Caixa Rápido</td>
+                                        <td>Ativo</td>
+                                        <td><button class="btn-editar-usuario">Editar</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="pdv" class="secao-configuracao">
+                        <h2>Configurações de Pedido/PDV</h2>
+                        <p>Ajuste de atalhos, mesas disponíveis, tipos de pedido (delivery/mesa), etc.</p>
+                    </div>
+                    
+                    <div id="impressao" class="secao-configuracao">
+                        <h2>Impressão e Terminais</h2>
+                        <p>Configuração de impressoras de cozinha, bar e fiscal.</p>
+                    </div>
+
+                    <div id="financeiro" class="secao-configuracao">
+                        <h2>Configurações Financeiras</h2>
+                        <p>Contas bancárias, formas de pagamento aceitas, integração fiscal.</p>
+                    </div>
+                </article>
+                
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="muted">Layout estático em HTML.</p>
+    </footer>
+   <script src="./js/data-manager.js"></script>
+<script src="config.js"></script>
+
+</body>
+</html>

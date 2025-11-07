@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cardápio - Sistema de Restaurante</title>
+     <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="cardapio.css">
+     <link rel="stylesheet" href="pedido.css">
+    </head>
+<body>
+     <header class="navbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">▢</span>
+      <span class="brand-name">Restaurante</span>
+    </div>
+
+    <nav class="menu" aria-label="Navegação principal">
+      <a class="menu-link" href="pedidos.html">Pedidos</a>
+      <a class="menu-link" href="cardapio.html">Cardápio</a>
+      <a class="menu-link" href="finanças.html">Finanças</a>
+      <a class="menu-link" href="caixa.html">Caixa Rápido</a>
+      <a class="menu-link" href="estoque.html">Controle de Estoque</a>
+      <a class="menu-link" href="config.html">Configurações</a>
+    </nav>
+  </header>
+
+
+    <main class="content-wrapper">
+        <section class="cardapio-gerenciamento">
+            <h1>Gestão do Cardápio</h1>
+            
+            <div class="acoes-cardapio">
+                <button class="btn-novo-item"> Novo Item (+)</button>
+                <input type="search" id="procurar-cardapio" placeholder="Buscar por item, preço ou categoria...">
+                <select id="filtro-status">
+                    <option value="ativo">Itens Ativos</option>
+                    <option value="inativo">Itens Inativos</option>
+                    <option value="todos">Mostrar Todos</option>
+                </select>
+            </div>
+
+            <div class="lista-itens">
+                <h2>Itens Ativos</h2>
+                <table class="tabela-cardapio">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome do Item</th>
+                            <th>Categoria</th>
+                            <th>Preço de Venda</th>
+                            <th>Custo (CMV)</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-id="101">
+                            <td>101</td>
+                            <td>Filé Mignon à Parmegiana</td>
+                            <td>Pratos Principais</td>
+                            <td class="preco-venda">R$ 45,90</td>
+                            <td class="custo-cmv">R$ 18,36</td>
+                            <td><span class="status ativo">Ativo</span></td>
+                            <td>
+                                <button class="btn-editar">Editar</button>
+                                <button class="btn-inativar">Inativar</button>
+                            </td>
+                        </tr>
+                        <tr data-id="205">
+                            <td>205</td>
+                            <td>Coca-Cola Lata 350ml</td>
+                            <td>Bebidas</td>
+                            <td class="preco-venda">R$ 6,00</td>
+                            <td class="custo-cmv">R$ 2,50</td>
+                            <td><span class="status ativo">Ativo</span></td>
+                            <td>
+                                <button class="btn-editar">Editar</button>
+                                <button class="btn-inativar">Inativar</button>
+                            </td>
+                        </tr>
+                         <tr data-id="302">
+                            <td>302</td>
+                            <td>Pudim de Leite</td>
+                            <td>Sobremesas</td>
+                            <td class="preco-venda">R$ 12,00</td>
+                            <td class="custo-cmv">R$ 4,80</td>
+                            <td><span class="status inativo">Inativo</span></td>
+                            <td>
+                                <button class="btn-editar">Editar</button>
+                                <button class="btn-ativar">Ativar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="modal-item-cardapio" class="modal-simulacao">
+                <div class="modal-conteudo">
+                    <h3>Cadastro / Edição de Item</h3>
+                    <form>
+                        <label for="nome-item">Nome:</label>
+                        <input type="text" id="nome-item" name="nome-item" required>
+
+                        <label for="categoria-item">Categoria:</label>
+                        <select id="categoria-item" name="categoria-item">
+                            <option value="pratos">Pratos Principais</option>
+                            <option value="bebidas">Bebidas</option>
+                            <option value="sobremesas">Sobremesas</option>
+                        </select>
+
+                        <label for="preco-item">Preço de Venda (R$):</label>
+                        <input type="number" id="preco-item" name="preco-item" step="0.01" required>
+
+                        <label for="cmv-item">Custo (CMV R$):</label>
+                        <input type="number" id="cmv-item" name="cmv-item" step="0.01">
+
+                        <div class="modal-acoes">
+                            <button type="submit" class="btn-salvar">Salvar Item</button>
+                            <button type="button" class="btn-cancelar">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="muted">Layout estático em HTML.</p>
+    </footer>
+    <script src="js/data-manager.js"></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+/*
+====================================
+1. Reset Básico & Variáveis (Tokens de Design PDV)
+====================================
+*/
+
+:root {
+    /* Cores Comuns */
+    --cor-primaria: #007bff; /* Azul para ações importantes */
+    --cor-secundaria: #28a745; /* Verde para sucesso/pagamento */
+    --cor-fundo: #e9ecef; /* Fundo mais claro, para contraste */
+    --cor-fundo-card: #ffffff;
+    --cor-texto-principal: #333333;
+    --cor-texto-secundario: #6c757d;
+    --cor-borda: #dee2e6;
+    --raio-borda: 6px;
+
+    /* Cores Específicas de PDV */
+    --cor-fundo-destaque: #f8f9fa; /* Fundo do resumo */
+    --cor-teclado: #6c757d; /* Cor base para o teclado numérico */
+    --cor-teclado-funcao: #ffc107; /* Amarelo para funções especiais */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/*
+====================================
+2. Navbar e Rodapé (Reutilização)
+====================================
+*/
+
+.navbar {
+    background-color: var(--cor-fundo-card);
+    border-bottom: 1px solid var(--cor-borda);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+.brand-mark {
+    margin-right: 0.5rem;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.menu {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--cor-texto-principal);
+    padding: 0.5rem 0;
+    font-weight: 500;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.menu-link:hover {
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-primaria);
+}
+
+/* Marca o link "Caixa Rápido" como ativo */
+.menu-link[href="#"] { 
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-primaria);
+}
+
+.footer {
+    padding: 1rem;
+    text-align: center;
+    border-top: 1px solid var(--cor-borda);
+    background-color: var(--cor-fundo-card);
+    width: 100%;
+    margin-top: auto;
+}
+
+.muted {
+    font-size: 0.85rem;
+    color: var(--cor-texto-secundario);
+}
+
+/*
+====================================
+3. Layout Principal (Caixa)
+====================================
+*/
+
+.content-wrapper {
+    padding: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    flex-grow: 1;
+}
+
+.caixa-container h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--cor-texto-principal);
+    border-bottom: 2px solid var(--cor-primaria);
+    padding-bottom: 0.5rem;
+}
+
+.caixa-container {
+    /* Layout principal de duas colunas */
+    display: grid;
+    grid-template-columns: 2fr 1.5fr; 
+    gap: 1.5rem;
+    min-height: 80vh; /* Altura mínima para preencher a tela */
+}
+
+/*
+====================================
+4. Painel de Venda (Esquerda)
+====================================
+*/
+
+.painel-venda {
+    background-color: var(--cor-fundo-card);
+    padding: 1.5rem;
+    border-radius: var(--raio-borda);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.painel-venda h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--cor-texto-secundario);
+}
+
+.busca-itens-caixa {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+#busca-rapida {
+    flex-grow: 1;
+    padding: 1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    font-size: 1.1rem;
+}
+
+.btn-atalho {
+    padding: 1rem;
+    background-color: var(--cor-teclado);
+    color: white;
+    border: none;
+    border-radius: var(--raio-borda);
+    font-weight: 700;
+    cursor: pointer;
+    width: 50px;
+    flex-shrink: 0;
+}
+
+/* Atalhos de Produtos */
+.atalhos-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn-produto {
+    padding: 0.8rem 0.5rem;
+    background-color: var(--cor-primaria);
+    color: white;
+    border: none;
+    border-radius: var(--raio-borda);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-produto:hover {
+    background-color: var(--cor-hover);
+}
+
+/* Teclado Numérico */
+.teclado-numerico {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-top: auto; /* Empurra o teclado para o fundo */
+}
+
+.btn-tecla {
+    padding: 1.5rem 0.5rem;
+    background-color: var(--cor-teclado);
+    color: white;
+    border: none;
+    border-radius: var(--raio-borda);
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-tecla:hover {
+    background-color: #5a6268;
+}
+
+.btn-zero {
+    grid-column: span 2;
+}
+
+.btn-funcao {
+    background-color: var(--cor-teclado-funcao);
+    font-size: 1rem;
+    font-weight: 600;
+}
+.btn-funcao:hover {
+    background-color: #e0a800;
+}
+
+.btn-add {
+    background-color: var(--cor-secundaria);
+}
+.btn-add:hover {
+    background-color: #1e7e34;
+}
+
+/*
+====================================
+5. Painel de Resumo (Direita)
+====================================
+*/
+
+.painel-resumo {
+    background-color: var(--cor-fundo-destaque);
+    padding: 1.5rem;
+    border-radius: var(--raio-borda);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.painel-resumo h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--cor-texto-secundario);
+}
+
+.info-venda-cabecalho {
+    background-color: var(--cor-fundo-card);
+    padding: 0.75rem;
+    border-radius: var(--raio-borda);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.carrinho-itens {
+    flex-grow: 1; /* Ocupa o máximo de espaço vertical */
+    overflow-y: auto;
+    margin-bottom: 1rem;
+}
+
+.tabela-carrinho {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-carrinho th, .tabela-carrinho td {
+    padding: 0.75rem 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela-carrinho th {
+    background-color: var(--cor-fundo-destaque);
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
+    position: sticky;
+    top: 0;
+}
+
+.tabela-carrinho td:nth-child(1) { width: 10%; } /* Qtd */
+.tabela-carrinho td:nth-child(2) { width: 60%; } /* Item */
+.tabela-carrinho td:nth-child(3) { width: 30%; text-align: right; font-weight: 600; } /* Valor */
+
+/* Totais e Pagamento */
+.totais-pagamento {
+    padding-top: 1rem;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.total-linha {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    padding: 0.3rem 0;
+}
+
+.total-linha.desconto p:last-child {
+    color: var(--cor-despesa); /* Cor de Desconto */
+}
+
+.total-final {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--cor-secundaria); /* Destaque para o valor final */
+    padding: 0.5rem 0 1rem 0;
+    border-top: 2px solid var(--cor-secundaria);
+    margin-top: 0.5rem;
+}
+
+.btn-finalizar-pagamento {
+    width: 100%;
+    padding: 1.5rem;
+    background-color: var(--cor-secundaria);
+    color: white;
+    border: none;
+    border-radius: var(--raio-borda);
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 1rem;
+}
+
+.btn-finalizar-pagamento:hover {
+    background-color: #1e7e34;
+}
+
+/*
+====================================
+6. Responsividade (Tablets e Mobile)
+====================================
+*/
+
+@media (max-width: 992px) {
+    /* Navbar Ajuste */
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .brand {
+        margin-bottom: 1rem;
+    }
+    .menu {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+    .menu-link[href="#"] { 
+        border-bottom: none;
+        background-color: var(--cor-primaria);
+        color: var(--cor-fundo-card);
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--raio-borda);
+    }
+
+    /* Layout Principal (Empilhamento) */
+    .caixa-container {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    
+    /* Ordem Mobile: Resumo no topo para facilitar a visualização do total */
+    .painel-resumo {
+        order: -1; 
+        max-height: 70vh; /* Limita a altura do resumo para mobile */
+    }
+    
+    .carrinho-itens {
+        max-height: 40vh;
+    }
+    
+    /* Painel de Venda (Ajustes) */
+    .painel-venda {
+        min-height: auto;
+    }
+    
+    .atalhos-produtos {
+        /* Permite mais espaço para os botões no mobile */
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); 
+    }
+    
+    .teclado-numerico {
+        /* Reduz o tamanho das teclas para caber na tela */
+        gap: 0.5rem;
+    }
+    .btn-tecla {
+        padding: 1rem 0.5rem;
+        font-size: 1.2rem;
+    }
+    
+    .btn-finalizar-pagamento {
+        padding: 1rem;
+        font-size: 1.2rem;
+    }
+}

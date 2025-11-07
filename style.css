@@ -1,0 +1,158 @@
+/*
+====================================
+1. Reset Básico & Variáveis (Tokens de Design)
+====================================
+*/
+
+:root {
+    /* Cores */
+    --cor-primaria: #007bff; /* Azul vibrante para ações principais (pedidos, botões) */
+    --cor-secundaria: #28a745; /* Verde para sucesso (pagamento, item adicionado) */
+    --cor-fundo: #f4f6f9; /* Fundo suave */
+    --cor-fundo-card: #ffffff; /* Fundo dos elementos em destaque */
+    --cor-texto-principal: #333333; /* Texto escuro e legível */
+    --cor-texto-secundario: #6c757d; /* Texto cinza (informações menos importantes) */
+    --cor-borda: #dee2e6;
+    --cor-hover: #0056b3;
+
+    /* Tipografia */
+    --fonte-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Espaçamento e Bordas */
+    --espacamento-padrao: 1rem;
+    --raio-borda: 6px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/*
+====================================
+2. Navegação (Header/Navbar)
+====================================
+*/
+
+.navbar {
+    background-color: var(--cor-fundo-card);
+    border-bottom: 1px solid var(--cor-borda);
+    padding: var(--espacamento-padrao) 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap; /* Garante que os elementos se ajustem em telas menores */
+    position: sticky; /* Fixa o menu no topo */
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+.brand-mark {
+    margin-right: 0.5rem;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.menu {
+    display: flex;
+    gap: 1.5rem; /* Espaçamento entre os links */
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--cor-texto-principal);
+    padding: 0.5rem 0;
+    font-weight: 500;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.menu-link:hover {
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-primaria);
+}
+
+/* Link ativo (simulação, idealmente seria feito com JS) */
+.menu-link:first-child { 
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-primaria);
+}
+
+/*
+====================================
+3. Rodapé (Footer)
+====================================
+*/
+
+.footer {
+    padding: var(--espacamento-padrao);
+    text-align: center;
+    border-top: 1px solid var(--cor-borda);
+    background-color: var(--cor-fundo-card);
+    width: 100%;
+    margin-top: auto; /* Empurra o rodapé para baixo em caso de pouco conteúdo */
+}
+
+.muted {
+    font-size: 0.85rem;
+    color: var(--cor-texto-secundario);
+}
+
+/*
+====================================
+4. Responsividade (UX em Mobile/Tablet)
+====================================
+*/
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    .brand {
+        margin-bottom: 1rem;
+    }
+
+    .menu {
+        /* Transforma o menu de horizontal para vertical/wrap */
+        flex-direction: row; 
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+
+    .menu-link {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--cor-borda);
+        border-radius: var(--raio-borda);
+    }
+    
+    .menu-link:hover {
+        border-bottom: none;
+        background-color: var(--cor-fundo);
+    }
+    
+    .menu-link:first-child { 
+        border-bottom: none;
+        background-color: var(--cor-primaria);
+        color: var(--cor-fundo-card);
+    }
+}
